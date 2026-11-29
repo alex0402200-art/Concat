@@ -1,0 +1,149 @@
+name: Android 32-bit (experimental)
+
+# Builds an armeabi-v7a APK for phones whose Android is 32-bit. Experimental:
+# upstream ships and tests arm64 only. Started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  GGML_NATIVE: "OFF"
+  TARGET: armv7-linux-androideabi
+
+jobs:
+  android:
+    name: Android armeabi-v7a
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit the changes below were written against.
+          ref: 22dcbdc776e4906d43a343f309c61e09bdf3c239
+      - name: Apply the 32-bit changes
+        run: |
+          base64 -d <<'PATCH' | gunzip | git apply --verbose
+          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
+          oHqj86HYwAn/A7OK4V36IgAA
+          PATCH
+      - name: The pinned toolchain
+        id: toolchain
+        run: echo "channel=$(sed -n 's/^channel = "\(.*\)"/\1/p' src/rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (v1), 2026-10-09
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
+          targets: ${{ env.TARGET }}
+      - uses: taiki-e/cache-cargo-install-action@9ee83daaa7b96a6fab930949ecf1122bba04a389 # v3.0.8
+        with:
+          tool: cargo-ndk
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y cmake libclang-dev
+      - name: FFmpeg for Android (cached)
+        id: ffmpeg
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: src/vendor/ffmpeg/${{ env.TARGET }}
+          key: ffmpeg-${{ env.TARGET }}-${{ hashFiles('src/scripts/ffmpeg-mobile.sh') }}
+      - name: FFmpeg for Android
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        run: src/scripts/ffmpeg-mobile.sh "$TARGET"
+      - name: FFmpeg for Android (save)
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: src/vendor/ffmpeg/${{ env.TARGET }}
+          key: ${{ steps.ffmpeg.outputs.cache-primary-key }}
+      - name: Android libraries
+        run: src/scripts/android-libs.sh "$TARGET"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src
+          key: ${{ env.TARGET }}
+      - name: Room for the build's peak memory
+        run: |
+          set -euo pipefail
+          avail_kb() { df --output=avail -k "$1" | tail -1; }
+          dir=/
+          if [ -d /mnt ] && [ "$(avail_kb /mnt)" -gt $((24 * 1024 * 1024)) ]; then dir=/mnt; fi
+          sudo fallocate -l 12G "$dir/build.swap"
+          sudo chmod 600 "$dir/build.swap"
+          sudo mkswap "$dir/build.swap" >/dev/null
+          sudo swapon "$dir/build.swap"
+      - name: Java 17
+        run: echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+      - name: Build the APK
+        run: |
+          set -o pipefail
+          {
+            android-native/build-rust.sh release "$TARGET"
+            cd android-native
+            ./gradlew --no-daemon assembleRelease -Pabis=armeabi-v7a
+          } 2>&1 | tee src/build.log
+      - name: Stage
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' src/Cargo.toml | head -1)
+          mkdir -p stage
+          cp android-native/app/build/outputs/apk/release/app-release.apk "stage/Concat-$version-android-armv7.apk"
+          unzip -l stage/*.apk | grep 'lib/'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Concat-android-armv7
+          path: stage/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: build-log-armv7
+          path: src/build.log
+          if-no-files-found: warn
